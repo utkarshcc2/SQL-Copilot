@@ -14,6 +14,23 @@ A schema-aware **Text-to-SQL & AI Data Analytics** web application inspired by V
 
 Ask questions in plain English against the built-in 4-table E-Commerce SQLite database—or upload your own **CSV**, **Excel (`.xlsx`)**, or **SQLite (`.db`)** files—with zero API key required in **Offline Mode** and optional online LLM providers (**Gemini**, **Groq**, **OpenAI**, **OpenRouter**, **Ollama**) featuring self-healing SQL retries.
 
+## Screenshot
+
+### Warm Light BI Workspace — Schema Explorer, Generated SQL, Auto Chart & Results
+![SQL Copilot Live Dashboard](docs/screenshots/dashboard-live.png)
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    U["Demo DB / CSV / Excel / SQLite Upload"] --> DB["DBManager: Schema DDL + Sample Profiling"]
+    DB --> GEN{"Offline NL-to-SQL or Online LLM"}
+    GEN -- "Self-Healing Retry" --> GUARD["Read-Only SQL Guard (SELECT / WITH + LIMIT)"]
+    GUARD --> CACHE["TTL Query Cache + Sliding-Window Rate Limiter"]
+    CACHE --> RO["SQLite Read-Only Execution (?mode=ro)"]
+    RO --> UI["Generated SQL + Auto Chart (Bar/Line/Pie) + Table + CSV Export"]
+```
+
 ## Key Features
 
 - **Read-Only SQL Guard (`sql_guard.py`)**: Allows only single `SELECT` / `WITH` queries, strips comments and string literals before keyword checks, blocks `DROP`/`DELETE`/`UPDATE`/`INSERT`/`ALTER`/`PRAGMA` and multi-statement `;`, and enforces a `LIMIT` cap. Executed over SQLite `?mode=ro` + `PRAGMA query_only = ON` for defense in depth.
