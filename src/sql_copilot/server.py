@@ -30,8 +30,21 @@ from sql_copilot.models import (
 from sql_copilot.nl_to_sql import _PROVIDER_DEFAULTS, LLMConfig, generate_and_execute
 from sql_copilot.sql_guard import SQLValidationError
 
+def _resolve_frontend_dir() -> Path:
+    """Locate `frontend/` in editable local runs and non-editable Docker installs."""
+    candidates = (
+        Path(__file__).resolve().parents[2] / "frontend",
+        Path.cwd() / "frontend",
+        Path("/app/frontend"),
+    )
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return candidates[0]
+
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
+FRONTEND_DIR = _resolve_frontend_dir()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
