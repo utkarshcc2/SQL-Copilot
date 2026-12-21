@@ -1,5 +1,15 @@
 # SQL Copilot
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-059669?logo=render&logoColor=white)](https://sql-copilot-c3pu.onrender.com/)
+[![CI](https://github.com/utkarshcc2/SQL-Copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/utkarshcc2/SQL-Copilot/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Read--Only%20Guard-003B57?logo=sqlite&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-Auto%20Charts-059669?logo=chartdotjs&logoColor=white)
+
+> **🚀 Live Web App:** **https://sql-copilot-c3pu.onrender.com/**  
+> *(Hosted on Render Free Tier — works immediately in **Offline Mode** with the built-in 4-table E-Commerce Demo DB or your own CSV/Excel/SQLite uploads; first request after inactivity may take ~30–50s to wake.)*
+
 A schema-aware **Text-to-SQL & AI Data Analytics** web application inspired by Vanna, styled in a crisp **Warm Light BI Mode** (`#F8FAFC` canvas, elevated white cards, emerald/teal accents).
 
 Ask questions in plain English against the built-in 4-table E-Commerce SQLite database—or upload your own **CSV**, **Excel (`.xlsx`)**, or **SQLite (`.db`)** files—with zero API key required in **Offline Mode** and optional online LLM providers (**Gemini**, **Groq**, **OpenAI**, **OpenRouter**, **Ollama**) featuring self-healing SQL retries.
