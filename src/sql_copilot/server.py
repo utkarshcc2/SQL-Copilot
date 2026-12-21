@@ -30,6 +30,7 @@ from sql_copilot.models import (
 from sql_copilot.nl_to_sql import _PROVIDER_DEFAULTS, LLMConfig, generate_and_execute
 from sql_copilot.sql_guard import SQLValidationError
 
+
 def _resolve_frontend_dir() -> Path:
     """Locate `frontend/` in editable local runs and non-editable Docker installs."""
     candidates = (
