@@ -1,0 +1,101 @@
+order_id,order_date,customer_name,city,region,product,category,quantity,unit_price,total_amount,payment_method,status
+ORD-1001,2026-10-12,Vikram Joshi,Mumbai,West,Data Warehouse Connector,Software,2,399.0,798.0,UPI,Completed
+ORD-1002,2026-07-23,Kabir Mehta,Noida,North,AI Analytics Add-on,Software,5,299.0,1495.0,Wire,Completed
+ORD-1003,2026-10-16,Neha Reddy,Mumbai,West,Studio Headset,Hardware,4,149.0,596.0,UPI,Completed
+ORD-1004,2026-10-27,Karan Gupta,Chennai,South,Studio Headset,Hardware,1,149.0,149.0,Card,Completed
+ORD-1005,2026-09-19,Vikram Joshi,Bengaluru,South,Mechanical Dev Keyboard,Hardware,5,119.0,595.0,Card,Completed
+ORD-1006,2026-08-22,Sneha Kulkarni,Hyderabad,South,Ergonomic Laptop Stand,Accessories,5,49.0,245.0,UPI,Pending
+ORD-1007,2026-10-27,Aarav Sharma,Delhi,North,Data Warehouse Connector,Software,2,399.0,798.0,UPI,Cancelled
+ORD-1008,2026-10-22,Diya Singh,Chennai,South,Data Warehouse Connector,Software,1,399.0,399.0,Card,Completed
+ORD-1009,2026-08-13,Meera Krishnan,Noida,North,AI Analytics Add-on,Software,4,299.0,1196.0,Card,Completed
+ORD-1010,2026-09-18,Diya Singh,Bengaluru,South,USB-C Docking Hub,Accessories,3,89.0,267.0,UPI,Pending
+ORD-1011,2026-10-12,Ananya Iyer,Bengaluru,South,UltraWide 34 Monitor,Hardware,4,449.0,1796.0,NetBanking,Pending
+ORD-1012,2026-10-12,Pooja Desai,Chennai,South,Studio Headset,Hardware,4,149.0,596.0,Card,Completed
+ORD-1013,2026-12-01,Siddharth Kapoor,Chennai,South,USB-C Docking Hub,Accessories,1,89.0,89.0,Card,Completed
+ORD-1014,2026-08-06,Kabir Mehta,Chennai,South,Data Warehouse Connector,Software,4,399.0,1596.0,UPI,Completed
+ORD-1015,2026-11-21,Sneha Kulkarni,Kolkata,East,UltraWide 34 Monitor,Hardware,3,449.0,1347.0,Card,Completed
+ORD-1016,2026-08-17,Karan Gupta,Hyderabad,South,Mechanical Dev Keyboard,Hardware,1,119.0,119.0,Card,Completed
+ORD-1017,2026-08-25,Vikram Joshi,Noida,North,Studio Headset,Hardware,4,149.0,596.0,Wire,Completed
+ORD-1018,2026-10-03,Arjun Patel,Hyderabad,South,Data Warehouse Connector,Software,1,399.0,399.0,NetBanking,Cancelled
+ORD-1019,2026-10-11,Siddharth Kapoor,Kolkata,East,UltraWide 34 Monitor,Hardware,3,449.0,1347.0,UPI,Cancelled
+ORD-1020,2026-09-18,Priya Nair,Delhi,North,UltraWide 34 Monitor,Hardware,2,449.0,898.0,Wire,Completed
+ORD-1021,2026-10-21,Siddharth Kapoor,Hyderabad,South,Ergonomic Laptop Stand,Accessories,4,49.0,196.0,NetBanking,Completed
+ORD-1022,2026-11-06,Kabir Mehta,Delhi,North,Ergonomic Laptop Stand,Accessories,5,49.0,245.0,UPI,Completed
+ORD-1023,2026-10-19,Rahul Malhotra,Pune,West,USB-C Docking Hub,Accessories,5,89.0,445.0,UPI,Completed
+ORD-1024,2026-10-06,Karan Gupta,Kolkata,East,UltraWide 34 Monitor,Hardware,4,449.0,1796.0,NetBanking,Completed
+ORD-1025,2026-09-27,Aarav Sharma,Delhi,North,Mechanical Dev Keyboard,Hardware,2,119.0,238.0,UPI,Cancelled
+ORD-1026,2026-09-05,Karan Gupta,Noida,North,UltraWide 34 Monitor,Hardware,4,449.0,1796.0,NetBanking,Cancelled
+ORD-1027,2026-10-11,Aarav Sharma,Hyderabad,South,UltraWide 34 Monitor,Hardware,1,449.0,449.0,NetBanking,Cancelled
+ORD-1028,2026-08-12,Arjun Patel,Kolkata,East,UltraWide 34 Monitor,Hardware,3,449.0,1347.0,Wire,Completed
+ORD-1029,2026-11-21,Arjun Patel,Pune,West,UltraWide 34 Monitor,Hardware,1,449.0,449.0,Card,Completed
+ORD-1030,2026-07-20,Diya Singh,Bengaluru,South,CloudSync Pro License,Software,4,199.0,796.0,NetBanking,Completed
+ORD-1031,2026-11-20,Karan Gupta,Pune,West,UltraWide 34 Monitor,Hardware,1,449.0,449.0,Wire,Completed
+ORD-1032,2026-08-14,Kabir Mehta,Kolkata,East,Studio Headset,Hardware,2,149.0,298.0,UPI,Completed
+ORD-1033,2026-10-08,Vikram Joshi,Chennai,South,Studio Headset,Hardware,3,149.0,447.0,UPI,Completed
+ORD-1034,2026-10-27,Diya Singh,Noida,North,Data Warehouse Connector,Software,4,399.0,1596.0,Wire,Cancelled
+ORD-1035,2026-08-13,Priya Nair,Mumbai,West,Ergonomic Laptop Stand,Accessories,5,49.0,245.0,Card,Completed
+ORD-1036,2026-09-23,Siddharth Kapoor,Kolkata,East,AI Analytics Add-on,Software,3,299.0,897.0,Card,Pending
+ORD-1037,2026-11-14,Kabir Mehta,Bengaluru,South,Studio Headset,Hardware,4,149.0,596.0,NetBanking,Completed
+ORD-1038,2026-08-04,Diya Singh,Bengaluru,South,USB-C Docking Hub,Accessories,1,89.0,89.0,Card,Completed
+ORD-1039,2026-11-08,Ananya Iyer,Pune,West,Data Warehouse Connector,Software,4,399.0,1596.0,Card,Cancelled
+ORD-1040,2026-10-15,Ananya Iyer,Mumbai,West,AI Analytics Add-on,Software,4,299.0,1196.0,UPI,Completed
+ORD-1041,2026-09-09,Karan Gupta,Delhi,North,AI Analytics Add-on,Software,5,299.0,1495.0,UPI,Pending
+ORD-1042,2026-08-14,Neha Reddy,Delhi,North,AI Analytics Add-on,Software,1,299.0,299.0,UPI,Completed
+ORD-1043,2026-08-08,Arjun Patel,Hyderabad,South,CloudSync Pro License,Software,5,199.0,995.0,Wire,Completed
+ORD-1044,2026-09-29,Pooja Desai,Mumbai,West,Data Warehouse Connector,Software,3,399.0,1197.0,Card,Completed
+ORD-1045,2026-12-08,Vikram Joshi,Mumbai,West,Mechanical Dev Keyboard,Hardware,2,119.0,238.0,Card,Completed
+ORD-1046,2026-11-05,Karan Gupta,Bengaluru,South,UltraWide 34 Monitor,Hardware,4,449.0,1796.0,Card,Completed
+ORD-1047,2026-11-23,Meera Krishnan,Hyderabad,South,Data Warehouse Connector,Software,2,399.0,798.0,Wire,Completed
+ORD-1048,2026-09-03,Sneha Kulkarni,Bengaluru,South,USB-C Docking Hub,Accessories,1,89.0,89.0,NetBanking,Completed
+ORD-1049,2026-08-03,Aarav Sharma,Pune,West,Mechanical Dev Keyboard,Hardware,3,119.0,357.0,Card,Completed
+ORD-1050,2026-10-18,Siddharth Kapoor,Hyderabad,South,CloudSync Pro License,Software,3,199.0,597.0,UPI,Pending
+ORD-1051,2026-09-20,Pooja Desai,Delhi,North,Studio Headset,Hardware,1,149.0,149.0,Wire,Completed
+ORD-1052,2026-12-04,Ananya Iyer,Chennai,South,CloudSync Pro License,Software,3,199.0,597.0,Wire,Completed
+ORD-1053,2026-11-09,Neha Reddy,Mumbai,West,Data Warehouse Connector,Software,5,399.0,1995.0,Wire,Completed
+ORD-1054,2026-08-24,Ananya Iyer,Pune,West,Data Warehouse Connector,Software,5,399.0,1995.0,Card,Completed
+ORD-1055,2026-07-02,Diya Singh,Bengaluru,South,UltraWide 34 Monitor,Hardware,2,449.0,898.0,UPI,Cancelled
+ORD-1056,2026-09-15,Aarav Sharma,Pune,West,Data Warehouse Connector,Software,5,399.0,1995.0,Wire,Completed
+ORD-1057,2026-07-01,Rahul Malhotra,Bengaluru,South,USB-C Docking Hub,Accessories,4,89.0,356.0,Card,Completed
+ORD-1058,2026-11-28,Ananya Iyer,Delhi,North,USB-C Docking Hub,Accessories,2,89.0,178.0,Wire,Pending
+ORD-1059,2026-07-24,Sneha Kulkarni,Chennai,South,UltraWide 34 Monitor,Hardware,5,449.0,2245.0,Wire,Completed
+ORD-1060,2026-07-26,Vikram Joshi,Mumbai,West,Data Warehouse Connector,Software,2,399.0,798.0,Wire,Cancelled
+ORD-1061,2026-09-02,Rohan Verma,Pune,West,Data Warehouse Connector,Software,5,399.0,1995.0,Card,Completed
+ORD-1062,2026-08-31,Arjun Patel,Mumbai,West,USB-C Docking Hub,Accessories,4,89.0,356.0,Card,Completed
+ORD-1063,2026-09-03,Sneha Kulkarni,Delhi,North,Ergonomic Laptop Stand,Accessories,2,49.0,98.0,Card,Cancelled
+ORD-1064,2026-07-08,Aarav Sharma,Noida,North,CloudSync Pro License,Software,3,199.0,597.0,UPI,Completed
+ORD-1065,2026-12-17,Kabir Mehta,Chennai,South,Mechanical Dev Keyboard,Hardware,3,119.0,357.0,Card,Pending
+ORD-1066,2026-11-13,Kabir Mehta,Mumbai,West,Studio Headset,Hardware,1,149.0,149.0,UPI,Completed
+ORD-1067,2026-10-08,Rohan Verma,Pune,West,Mechanical Dev Keyboard,Hardware,2,119.0,238.0,Wire,Completed
+ORD-1068,2026-07-07,Sneha Kulkarni,Mumbai,West,Data Warehouse Connector,Software,5,399.0,1995.0,Card,Completed
+ORD-1069,2026-07-05,Sneha Kulkarni,Delhi,North,USB-C Docking Hub,Accessories,2,89.0,178.0,UPI,Completed
+ORD-1070,2026-07-06,Aarav Sharma,Chennai,South,UltraWide 34 Monitor,Hardware,2,449.0,898.0,NetBanking,Pending
+ORD-1071,2026-09-04,Siddharth Kapoor,Hyderabad,South,CloudSync Pro License,Software,4,199.0,796.0,Card,Cancelled
+ORD-1072,2026-10-20,Priya Nair,Delhi,North,Ergonomic Laptop Stand,Accessories,4,49.0,196.0,Wire,Pending
+ORD-1073,2026-12-13,Kabir Mehta,Delhi,North,Studio Headset,Hardware,1,149.0,149.0,NetBanking,Pending
+ORD-1074,2026-09-01,Priya Nair,Bengaluru,South,UltraWide 34 Monitor,Hardware,3,449.0,1347.0,NetBanking,Pending
+ORD-1075,2026-07-27,Kabir Mehta,Pune,West,UltraWide 34 Monitor,Hardware,2,449.0,898.0,Wire,Cancelled
+ORD-1076,2026-10-22,Arjun Patel,Bengaluru,South,Mechanical Dev Keyboard,Hardware,1,119.0,119.0,Wire,Completed
+ORD-1077,2026-07-05,Kabir Mehta,Kolkata,East,Ergonomic Laptop Stand,Accessories,4,49.0,196.0,NetBanking,Pending
+ORD-1078,2026-08-30,Diya Singh,Hyderabad,South,Mechanical Dev Keyboard,Hardware,4,119.0,476.0,UPI,Completed
+ORD-1079,2026-11-29,Rahul Malhotra,Pune,West,Ergonomic Laptop Stand,Accessories,4,49.0,196.0,NetBanking,Pending
+ORD-1080,2026-07-22,Neha Reddy,Bengaluru,South,CloudSync Pro License,Software,5,199.0,995.0,Card,Cancelled
+ORD-1081,2026-08-03,Pooja Desai,Noida,North,UltraWide 34 Monitor,Hardware,4,449.0,1796.0,Card,Completed
+ORD-1082,2026-08-01,Siddharth Kapoor,Delhi,North,UltraWide 34 Monitor,Hardware,2,449.0,898.0,Card,Completed
+ORD-1083,2026-10-19,Pooja Desai,Pune,West,Data Warehouse Connector,Software,2,399.0,798.0,NetBanking,Completed
+ORD-1084,2026-10-15,Priya Nair,Pune,West,Data Warehouse Connector,Software,4,399.0,1596.0,Wire,Cancelled
+ORD-1085,2026-07-25,Priya Nair,Pune,West,Mechanical Dev Keyboard,Hardware,3,119.0,357.0,UPI,Completed
+ORD-1086,2026-08-01,Aarav Sharma,Hyderabad,South,Mechanical Dev Keyboard,Hardware,4,119.0,476.0,Wire,Completed
+ORD-1087,2026-09-13,Diya Singh,Kolkata,East,UltraWide 34 Monitor,Hardware,5,449.0,2245.0,NetBanking,Completed
+ORD-1088,2026-09-03,Arjun Patel,Pune,West,Data Warehouse Connector,Software,4,399.0,1596.0,NetBanking,Completed
+ORD-1089,2026-08-18,Sneha Kulkarni,Chennai,South,UltraWide 34 Monitor,Hardware,5,449.0,2245.0,NetBanking,Pending
+ORD-1090,2026-11-10,Priya Nair,Mumbai,West,USB-C Docking Hub,Accessories,2,89.0,178.0,Card,Completed
+ORD-1091,2026-10-11,Diya Singh,Hyderabad,South,CloudSync Pro License,Software,4,199.0,796.0,Card,Completed
+ORD-1092,2026-10-26,Priya Nair,Hyderabad,South,CloudSync Pro License,Software,2,199.0,398.0,Card,Completed
+ORD-1093,2026-09-15,Ananya Iyer,Hyderabad,South,Data Warehouse Connector,Software,3,399.0,1197.0,NetBanking,Completed
+ORD-1094,2026-11-20,Karan Gupta,Mumbai,West,AI Analytics Add-on,Software,5,299.0,1495.0,Card,Completed
+ORD-1095,2026-07-07,Pooja Desai,Mumbai,West,Mechanical Dev Keyboard,Hardware,4,119.0,476.0,NetBanking,Pending
+ORD-1096,2026-07-11,Meera Krishnan,Pune,West,Ergonomic Laptop Stand,Accessories,5,49.0,245.0,NetBanking,Completed
+ORD-1097,2026-09-28,Rohan Verma,Bengaluru,South,Studio Headset,Hardware,5,149.0,745.0,UPI,Completed
+ORD-1098,2026-12-08,Arjun Patel,Noida,North,Ergonomic Laptop Stand,Accessories,2,49.0,98.0,NetBanking,Pending
+ORD-1099,2026-08-15,Neha Reddy,Pune,West,CloudSync Pro License,Software,1,199.0,199.0,NetBanking,Completed
+ORD-1100,2026-08-02,Vikram Joshi,Bengaluru,South,AI Analytics Add-on,Software,5,299.0,1495.0,NetBanking,Cancelled

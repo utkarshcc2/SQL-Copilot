@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+data/
+*.db
+*.sqlite
+*.egg-info/
+dist/
+build/
+*_Interview_Notes.pdf
+*_Interview_Notes.html

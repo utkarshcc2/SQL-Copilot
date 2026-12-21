@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Copilot — Schema-Aware Text-to-SQL Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle schema explorer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <ellipse cx="12" cy="5" rx="8" ry="3" />
+            <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+            <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+          </svg>
+        </span>
+        <span class="brand-name">SQL Copilot</span>
+      </div>
+      <span id="dataset-pill" class="pill pill-dataset" title="Active dataset">E-Commerce Demo DB</span>
+    </div>
+
+    <div class="navbar-right">
+      <input
+        id="file-upload-input"
+        type="file"
+        accept=".csv,.xlsx,.xlsm,.db,.sqlite,.sqlite3"
+        hidden
+      />
+      <button id="upload-btn" class="btn btn-secondary" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Upload CSV / Excel / .db</span>
+      </button>
+
+      <span class="pill pill-guard" title="Blocks DROP, DELETE, UPDATE, INSERT, multi-statement SQL & enforces LIMIT">
+        Read-Only Guard ✓
+      </span>
+
+      <button id="mode-switcher-btn" class="mode-switch" type="button" title="Configure Offline vs AI LLM Mode">
+        <span id="mode-dot" class="mode-dot mode-dot-offline"></span>
+        <span id="mode-label">Offline Mode</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="layout">
+    <!-- Left Sidebar: Schema Explorer -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <h2 class="sidebar-title">Schema Explorer</h2>
+          <p id="schema-summary" class="sidebar-subtitle">4 tables · Loading…</p>
+        </div>
+        <button id="refresh-schema-btn" class="icon-btn" type="button" title="Refresh schema">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="schema-tree" class="schema-tree"></div>
+
+      <div class="sidebar-footer">
+        <button id="demo-btn" class="btn btn-ghost btn-sm" type="button">Load Demo DB</button>
+        <button id="reset-btn" class="btn btn-ghost btn-sm" type="button">Reset Session</button>
+      </div>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main class="main-content">
+      <!-- Ask Card -->
+      <section class="card ask-card">
+        <form id="ask-form" class="ask-form">
+          <label for="question-input" class="sr-only">Ask a question about your database</label>
+          <div class="ask-input-wrap">
+            <svg class="ask-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="question-input"
+              class="ask-input"
+              type="text"
+              placeholder="Ask a question in plain English — e.g., Monthly revenue trend or top customers…"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <button id="ask-submit-btn" class="btn btn-primary" type="submit">
+            <span>Ask SQL Copilot</span>
+          </button>
+        </form>
+
+        <div id="prompt-chips" class="chips-row"></div>
+      </section>
+
+      <!-- Feedback / Error Banner -->
+      <div id="status-banner" class="banner hidden" role="alert">
+        <span id="status-banner-text"></span>
+        <button id="status-banner-close" class="banner-close" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <!-- Generated SQL Card -->
+      <section class="card sql-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">Generated SQL</h2>
+            <div class="badges-row">
+              <span class="badge badge-emerald">Read-Only</span>
+              <span id="cache-badge" class="badge badge-neutral hidden">Cache Hit</span>
+              <span id="repaired-badge" class="badge badge-teal hidden">Auto-Repaired</span>
+              <span id="timing-badge" class="badge badge-neutral hidden">0.0 ms</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button id="copy-sql-btn" class="btn btn-secondary btn-sm" type="button">Copy</button>
+            <button id="run-sql-btn" class="btn btn-primary btn-sm" type="button">Run Edited SQL</button>
+          </div>
+        </div>
+
+        <textarea
+          id="sql-editor"
+          class="sql-editor"
+          rows="4"
+          spellcheck="false"
+          placeholder="-- Ask a question above or type a read-only SELECT / WITH query here"
+        ></textarea>
+        <p id="sql-explanation" class="sql-explanation">
+          Ready. Click a prompt chip above or ask any question in plain English.
+        </p>
+      </section>
+
+      <!-- Bottom Split Row: Auto Chart + Results Table -->
+      <div class="split-grid">
+        <!-- Auto Chart Card -->
+        <section class="card chart-card">
+          <div class="card-header">
+            <div>
+              <h2 id="chart-title" class="card-title">Auto Chart</h2>
+              <p class="card-subtitle">Automatically detected from your query results</p>
+            </div>
+            <div class="chart-type-toggle" role="group" aria-label="Chart type">
+              <button class="seg-btn active" data-chart-type="bar" type="button">Bar</button>
+              <button class="seg-btn" data-chart-type="line" type="button">Line</button>
+              <button class="seg-btn" data-chart-type="pie" type="button">Pie</button>
+            </div>
+          </div>
+          <div class="chart-body">
+            <canvas id="results-chart"></canvas>
+            <div id="chart-empty" class="empty-state">
+              <p>Run a query with numeric columns to visualize it automatically.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Query Results Table Card -->
+        <section class="card results-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Query Results</h2>
+              <p id="results-meta" class="card-subtitle">No query executed yet</p>
+            </div>
+            <button id="export-csv-btn" class="btn btn-secondary btn-sm" type="button" disabled>
+              Export CSV
+            </button>
+          </div>
+          <div id="table-container" class="table-container">
+            <div id="table-empty" class="empty-state">
+              <p>Your query results table will appear here.</p>
+            </div>
+            <table id="results-table" class="results-table hidden">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mode Switcher Modal -->
+  <div id="mode-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mode-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="mode-modal-title" class="card-title">NL-to-SQL Engine Mode</h3>
+          <p class="card-subtitle">Use zero-key Offline Mode or connect an optional LLM provider.</p>
+        </div>
+        <button id="mode-modal-close" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="mode-form" class="modal-body">
+        <div class="form-group">
+          <label for="mode-select" class="form-label">Provider</label>
+          <select id="mode-select" class="form-control">
+            <option value="offline">Offline Mode (Zero API Key — Built-in)</option>
+            <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+            <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="ollama">Ollama (Local Server)</option>
+          </select>
+        </div>
+
+        <div id="online-fields" class="hidden">
+          <div class="form-group" id="api-key-group">
+            <label for="api-key-input" class="form-label">API Key</label>
+            <input
+              id="api-key-input"
+              class="form-control"
+              type="password"
+              placeholder="Paste API key (kept in memory only)"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-group">
+            <label for="model-input" class="form-label">Model (optional override)</label>
+            <input id="model-input" class="form-control" type="text" placeholder="Leave blank for provider default" />
+          </div>
+          <div class="form-group">
+            <label for="base-url-input" class="form-label">Base URL (optional)</label>
+            <input id="base-url-input" class="form-control" type="text" placeholder="e.g., http://localhost:11434/v1" />
+          </div>
+        </div>
+
+        <p class="modal-note">
+          All LLM-generated SQL still passes through the strict Read-Only Guard and auto-repairs on SQLite errors (up to 2 retries).
+        </p>
+
+        <div id="mode-modal-error" class="modal-error hidden" role="alert"></div>
+
+        <div class="modal-footer">
+          <button id="mode-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="mode-save-btn" class="btn btn-primary" type="submit">Save Mode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Upload Overlay -->
+  <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+    <div class="drop-overlay-box">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" y1="3" x2="12" y2="15" />
+      </svg>
+      <span>Drop CSV, Excel (.xlsx), or SQLite (.db) to load</span>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>
